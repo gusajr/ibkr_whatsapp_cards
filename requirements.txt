@@ -1,0 +1,4 @@
+openpyxl
+xlwings
+matplotlib
+pywhatkit
