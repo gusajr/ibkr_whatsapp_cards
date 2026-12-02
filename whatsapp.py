@@ -97,7 +97,7 @@ def generar_tarjeta_visual(name, rate, saldo_ini, rendimiento, ahorro_mov, saldo
     plt.savefig(path_salida, facecolor=fig.get_facecolor(), edgecolor='none', bbox_inches='tight')
     plt.close()
 
-def enviar_prueba_gerar(excel_datos):
+def enviar_mensaje(excel_datos, es_prueba):
     if not os.path.exists(excel_datos):
         print(f"❌ Error: No se encuentra el archivo de Excel '{excel_datos}'.")
         return
@@ -141,14 +141,17 @@ def enviar_prueba_gerar(excel_datos):
         # --- CORRECCIÓN AQUÍ: Filtro inclusivo flexible usando minúsculas ---
         nombre_normalizado = name.lower()
         
-        # Definimos quiénes califican como "Gerar", "Ma" o "Pa" basándonos en cómo se llamen en tu Excel
-        ##es_gerar = "jovany" == nombre_normalizado or "jovany" == nombre_normalizado
-        #es_ma = "soco" in nombre_normalizado or "socorro" in nombre_normalizado or "ma" == nombre_normalizado
-        #es_pa = "gustavo" in nombre_normalizado or "pa" == nombre_normalizado
+
+        if es_prueba:
+            print(f"⚠️ MODO PRUEBA: Se detectó el nombre '{name}' (alias: '{alias_str}'). No se enviará mensaje real.")
+            # Definimos quiénes califican como "Gerar", "Ma" o "Pa" basándonos en cómo se llamen en tu Excel
+            es_gerar = "gustavo" == nombre_normalizado or "gustavo" == nombre_normalizado
+            #es_ma = "soco" in nombre_normalizado or "socorro" in nombre_normalizado or "ma" == nombre_normalizado
+            #es_pa = "gustavo" in nombre_normalizado or "pa" == nombre_normalizado
         
-        ##if not (es_gerar):# or es_ma or es_pa):
-        ##    row = row_datos_nuevos + 1
-        ##    continue
+            if not (es_gerar):# or es_ma or es_pa):
+                row = row_datos_nuevos + 1
+                continue
             
         coincidencia_encontrada = True
         
@@ -241,7 +244,11 @@ def enviar_prueba_gerar(excel_datos):
 if __name__ == "__main__":
     if len(sys.argv) >= 2:
         archivo_objetivo = sys.argv[1]
-    else:
-        archivo_objetivo = "septiembre_intereses.xlsx"
-        
-    enviar_prueba_gerar(archivo_objetivo)
+        if(len(sys.argv) >= 3):
+            es_prueba = True if str(sys.argv[2].lower()) == "prueba" else False
+            print(sys.argv[2].lower())
+            print(es_prueba)
+        else:
+            es_prueba = False
+
+    enviar_mensaje(archivo_objetivo, es_prueba)

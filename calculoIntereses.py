@@ -39,9 +39,8 @@ def calcular_siguiente_rango_meses(texto_original):
 
 def obtener_siguiente_mes_archivo(mes_actual):
     meses_ciclo = {
-        "ene": "febrero", "feb": "marzo", "mar": "abril", "abr": "mayo", "may": "junio", "jun": "julio",
-        "jul": "agosto", "ago": "septiembre", "sep": "octubre", "oct": "noviembre", "nov": "diciembre", "dic": "enero",
-        "enero": "agosto", "julio": "agosto", "agosto": "septiembre", "diciembre": "enero"
+        "enero": "febrero", "febrero": "marzo", "marzo": "abril", "abril": "mayo", "mayo": "junio", "junio": "julio",
+        "julio": "agosto", "agosto": "septiembre", "septiembre": "octubre", "octubre": "noviembre", "noviembre": "diciembre", "diciembre": "enero"
     }
     mes_clean = mes_actual.lower().strip()
     return meses_ciclo.get(mes_clean, "siguiente")
